@@ -20,11 +20,11 @@ It contains information about different parameters which the algorithm uses. The
 * *training* contains the parameters used in the training part
   * *nr_of_examples_for_training* -> this parameter is used in the [sample](https://docs.dedupe.io/en/latest/API-documentation.html#Dedupe.sample) method of dedupe.
   * *field_definitions* -> it represents a list of dictionaries where each dictionary has as keys : "field" and "type" where you specify the name of the column used for matching different entities and its type.
-  * *create_training_file_by_client* ->
-  * *training_file* ->
-  * *settings_file* ->
-* *threshold*
-* *compute_threshold*
+  * *create_training_file_by_client* -> it represents a boolean value which specify if the user has created or not a training file using the interface provided in the application.
+  * *training_file* -> is represents the name of an existing training file which was created previous by dedupe or created manually by the user. If it is values is null then the dedupe algorithm will begin automatically to create a training file by giving to the user some examples to label.
+  * *settings_file* -> if it is value is null then a new settings file it will be created.
+* *threshold* -> this is a parameter of the [match](https://docs.dedupe.io/en/latest/API-documentation.html#RecordLink.match) method of dedupe. This method is called in the clustering part. If the threshold value is null then the default value of the methos is used.
+* *compute_threshold* ->
   * *recall_weight* ->
   * *nr_of_sample_data_for_threshold* ->
 * *database_config* ->
