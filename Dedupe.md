@@ -18,7 +18,7 @@ This file should be in the JSON format.
 It contains information about different parameters which the algorithm uses. These parameters are:
 * *input_file_1* and *input_file_2* -> the path of the two input datasets
 * *training* contains the parameters used in the training part
-  * *nr_of_examples_for_training* -> 
+  * *nr_of_examples_for_training* -> if you don't want to train a model on the whole dataset because there are many examples, then you could specify
   * *field_definitions* ->
   * *create_training_file_by_client* ->
   * *training_file* ->
