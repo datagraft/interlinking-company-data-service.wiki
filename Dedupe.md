@@ -16,20 +16,20 @@ The names of their columns should be lowercase. If their names are composed by t
 This file should be in the JSON format.
 
 It contains information about different parameters which the algorithm uses. These parameters are:
-* *input_file_1* and *input_file_2* -> the path of the two input datasets
+* *input_file_1* and *input_file_2* (type: string) -> the path of the two input datasets
 * *training* contains the parameters used in the training part
-  * *nr_of_examples_for_training* -> this parameter is used in the [sample](https://docs.dedupe.io/en/latest/API-documentation.html#RecordLink.sample) method of dedupe.
-  * *field_definitions* -> it represents a list of dictionaries where each dictionary has as keys : "field" and "type" where you specify the name of the column used for matching different entities and its type.
-  * *create_training_file_by_client* -> it represents a boolean value which specify if the user has created or not a training file using the interface provided in the application.
-  * *training_file* -> is represents the name of an existing training file which was created previous by dedupe or created manually by the user. If it is values is null then the dedupe algorithm will begin automatically to create a training file by giving to the user some examples to label.
-  * *settings_file* -> if it is value is null then a new settings file it will be created.
-* *threshold* -> this is a parameter of the [match](https://docs.dedupe.io/en/latest/API-documentation.html#RecordLink.match) method of dedupe. This method is called in the clustering part. If the threshold value is null and compute_threshold value is null then the default value of the method is used.
+  * *nr_of_examples_for_training* (type: integer) -> this parameter is used in the [sample](https://docs.dedupe.io/en/latest/API-documentation.html#RecordLink.sample) method of dedupe.
+  * *field_definitions* (type: dictionary) -> it represents a list of dictionaries where each dictionary has as keys : "field" and "type" where you specify the name of the column used for matching different entities and its type.
+  * *create_training_file_by_client* (type: boolean) -> it represents a boolean value which specify if the user has created or not a training file using the interface provided in the application.
+  * *training_file* (type: string) -> is represents the name of an existing training file which was created previous by dedupe or created manually by the user. If it is values is null then the dedupe algorithm will begin automatically to create a training file by giving to the user some examples to label.
+  * *settings_file* (type: string) -> if it is value is null then a new settings file it will be created.
+* *threshold* (type: float between 0 and 1) -> this is a parameter of the [match](https://docs.dedupe.io/en/latest/API-documentation.html#RecordLink.match) method of dedupe. This method is called in the clustering part. If the threshold value is null and compute_threshold value is null then the default value of the method is used.
 * *compute_threshold* -> if the threshold value is different from null then this parameter is not take into consideration. If this parameter is specified and threshold value is null then you can use the following parameters for computing the threshold using the [threshold](https://docs.dedupe.io/en/latest/API-documentation.html#RecordLink.threshold) method of dedupe.
-  * *recall_weight* -> it is a parameter of dedupe's method threshold.
-  * *nr_of_sample_data_for_threshold* -> it is a variable used for sample a part of the total number of examples which it will be used for computing the threshold. The examples which are sampled represents the first parameters of dedupe's method threshold.
-* *database_config* -> this object is used for configuring the database used in the evaluation part. The configuration parameters required for the database are: *database_name*, *username*, *password*, *host*, *port*.
-* *evaluation* -> if the value of this object is null then the evaluation part won't be executed. If this values is different from null then in the *label_column_name* you should specify the column which represents the "ground truth"
-* *last_cluster_id* -> this value represents the number from where the algorithm will start to create clusters.
+  * *recall_weight* (type: float) -> it is a parameter of dedupe's method threshold.
+  * *nr_of_sample_data_for_threshold* (type: integer) -> it is a variable used for sample a part of the total number of examples which it will be used for computing the threshold. The examples which are sampled represents the first parameters of dedupe's method threshold.
+* *database_config* -> this object is used for configuring the database used in the evaluation part. The configuration parameters required for the database are: *database_name* (type: string), *username* (type: string), *password* (type: string), *host* (type: object), *port* (type: integer).
+* *evaluation* -> if the value of this object is null then the evaluation part won't be executed. If this values is different from null then in the *label_column_name* (type: string) you should specify the column which represents the "ground truth"
+* *last_cluster_id* (type: integer) -> this value represents the number from where the algorithm will start to create clusters.
 
 
 
