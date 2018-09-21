@@ -12,6 +12,25 @@ These datasets should be in the CSV format.\
 The names of their columns should be lowercase. If their names are composed by two or many words then the underscore convention should be used to separate them and not camel case convention.
 
 ### Configuration file
+This file should be in the JSON format.\
+It contains information about different parameters which the algorithm uses. These parameters are:
+* *input_file_1* and *input_file_2* -> the path of the two input datasets
+* *training* contains the parameters used in the training part
+  * *nr_of_examples_for_training* -> 
+  * *field_definitions* ->
+  * *create_training_file_by_client* ->
+  * *training_file* ->
+  * *settings_file* ->
+* *threshold*
+* *compute_threshold*
+  * *recall_weight* ->
+  * *nr_of_sample_data_for_threshold* ->
+* *database_config* ->
+* *evaluation* ->
+* *last_cluster_id* ->
+
+
+
 
 ### Training file
 
