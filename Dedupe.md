@@ -8,11 +8,13 @@ The algorithm requires the following input files:
 * settings file 
 
 ### Datasets
-These datasets should be in the CSV format.\
+These datasets should be in the CSV format.
+
 The names of their columns should be lowercase. If their names are composed by two or many words then the underscore convention should be used to separate them and not camel case convention.
 
 ### Configuration file
-This file should be in the JSON format.\
+This file should be in the JSON format.
+
 It contains information about different parameters which the algorithm uses. These parameters are:
 * *input_file_1* and *input_file_2* -> the path of the two input datasets
 * *training* contains the parameters used in the training part
@@ -33,8 +35,10 @@ It contains information about different parameters which the algorithm uses. The
 
 
 ### Training file
-This file is in the JSON format. It contains two categories, "match" - here you can put examples which you want that the library to consider them to be the same entity - and "distinct" - here you can put examples which you want that the library to consider them to be different entities.\ 
-An example of training file you can find on GitHub.\
+This file is in the JSON format. It contains two categories, "match" - here you can put examples which you want that the library to consider them to be the same entity - and "distinct" - here you can put examples which you want that the library to consider them to be different entities.
+
+An example of training file you can find on GitHub.
+
 You can create one manually, but you should use a specific template. Also, the library creates automatically one
 for you. In the training part the library gives you some examples to label because the library is uncertain about them.
 
