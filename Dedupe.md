@@ -35,7 +35,7 @@ It contains information about different parameters which the algorithm uses. The
 ### Training file
 This file is in the JSON format. It contains two categories, "match" - here you can put examples which you want that the library to consider them to be the same entity - and "distinct" - here you can put examples which you want that the library to consider them to be different entities.\ 
 An example of training file you can find on GitHub.\
-You can create one manually, but you should use a specific format. Also, the library creates automatically one
+You can create one manually, but you should use a specific template. Also, the library creates automatically one
 for you. In the training part the library gives you some examples to label because the library is uncertain about them.
 
 ### Settings file
