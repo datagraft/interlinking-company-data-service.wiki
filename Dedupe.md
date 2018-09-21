@@ -18,7 +18,7 @@ This file should be in the JSON format.
 It contains information about different parameters which the algorithm uses. These parameters are:
 * *input_file_1* and *input_file_2* -> the path of the two input datasets
 * *training* contains the parameters used in the training part
-  * *nr_of_examples_for_training* -> this parameter is used in the [sample](https://docs.dedupe.io/en/latest/API-documentation.html#Dedupe.sample) method of dedupe.
+  * *nr_of_examples_for_training* -> this parameter is used in the [sample](https://docs.dedupe.io/en/latest/API-documentation.html#RecordLink.sample) method of dedupe.
   * *field_definitions* -> it represents a list of dictionaries where each dictionary has as keys : "field" and "type" where you specify the name of the column used for matching different entities and its type.
   * *create_training_file_by_client* -> it represents a boolean value which specify if the user has created or not a training file using the interface provided in the application.
   * *training_file* -> is represents the name of an existing training file which was created previous by dedupe or created manually by the user. If it is values is null then the dedupe algorithm will begin automatically to create a training file by giving to the user some examples to label.
