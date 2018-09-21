@@ -43,6 +43,7 @@ You can create one manually, but you should use a specific template. Also, the l
 for you. In the training part the library gives you some examples to label because the library is uncertain about them.
 
 ### Settings file
+This is a binary file which contains information about the model. This model is the result of training part.
 
 ## The algorithm overview
 
