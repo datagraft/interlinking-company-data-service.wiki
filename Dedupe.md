@@ -13,7 +13,7 @@ These datasets should be in the CSV format.
 The names of their columns should be lowercase. If their names are composed by two or many words then the underscore convention should be used to separate them and not camel case convention.
 
 ### Configuration file
-This file should be in the JSON format.
+This file should be in the JSON format and his name always should be "configuration_file_dedupe.json".
 
 It contains information about different parameters which the algorithm uses. These parameters are:
 * *input_file_1* and *input_file_2* (type: string) -> the path of the two input datasets
