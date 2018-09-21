@@ -1,6 +1,6 @@
 The database contains:
 * one table named **backbone_index**, which has only one column _idx_
-* all the other tables contain company data given by different providers, and all these table names start with **bi_** (bi stands for _b_ ackbone _i_ ndex)
+* all the other tables contain company data given by different providers, and all these table names start with **bi_** (bi stands for (b)ackbone (i)ndex)
 
 ## backbone_index table
 
