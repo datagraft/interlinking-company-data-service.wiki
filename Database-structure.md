@@ -11,3 +11,15 @@ The **backbone_index** table stores all the _cluster_id_'s given by the matching
 ## The other tables 
 
 All the other tables are basically the data sets that were given by the providers + two extra columns given by the matching algorithm (_cluster_id_ and _link_score_). The _cluster_id_ column is a Foreign Key in the table and it references the _idx_ column from the **backbone_index** table. This is how we store the links between companies that are in the same cluster.
+
+## Database diagram
+
+In the diagram below the database structure containing two tables with company data and the _backbone_index_ table can be seen. Since the _cluster_id_ column is a Foreign Key, which references the _idx_ column from the _backbone_index_ table, we have a 1-to-1 relationship between a company data table and the _backbone_index_ one.
+
+Note: the _company_id_ column in the tables that have company data represents the Primary key in those tables
+
+![database_diagram](https://github.com/datagraft/interlinking-company-data-service/blob/master/documentation_files/database_diagam.png)
+
+The diagram below is how the logical structure of the database looks like and how the links/connections between companies are stored.
+
+![databse logic structure](https://github.com/datagraft/interlinking-company-data-service/blob/master/documentation_files/database_logic_structure.png)
