@@ -1,4 +1,17 @@
 This page describes how the **Dedupe library** was integrated in this project.\
-All the code was written in **Python** (Python 3.6.5 :: Anaconda, Inc.) using Jupyter Notebook (5.5.0).
 
-## Imports
+## Input files
+The algorithm requires the following input files:
+* two datasets(files) in the CSV format
+* configuration file
+* training file
+* settings file
+
+### Datasets
+These datasets should be in the CSV format
+
+
+
+
+
+
