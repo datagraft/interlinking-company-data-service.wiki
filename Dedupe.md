@@ -1,4 +1,4 @@
-This page describes how the **Dedupe library** was integrated in this project.\
+This page describes how the **Dedupe library** was integrated in this project.
 
 ## Input files
 The algorithm requires the following input files:
