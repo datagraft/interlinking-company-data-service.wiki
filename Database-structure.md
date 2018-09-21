@@ -1,0 +1,13 @@
+The database contains:
+* one table named **backbone_index**, which has only one column _idx_
+* all the other tables contain company data given by different providers, and all these table names start with **bi_** (bi stands for _b_ackbone _i_ndex)
+
+## backbone_index table
+
+The matching algorithm creates clusters of companies. The clusters can have two elements (if data about the same company is found in both input data sets), or the cluster can have only one element (the data about a company is only found in one data set, that company will be in its own cluster). 
+
+The **backbone_index** table stores all the _cluster_id_'s given by the matching algorithm. The matching algorithm will not give the same cluster_id's whenever it is run. It will give cluster_id's starting from the next one that is specified in the configuration file. So, when more data is inserted in the database, the **backbone_index** table will grow also. The _idx_'s column values, are basically the cluster_id's returned by the matching algorithm and are used to create a connection between two or more companies.
+
+## The other tables 
+
+All the other tables are basically the data sets that were given by the providers + two extra columns given by the matching algorithm (_cluster_id_ and _link_score_). The _cluster_id_ column is a Foreign Key in the table and it references the _idx_ column from the **backbone_index** table. This is how we store the links between companies that are in the same cluster.
