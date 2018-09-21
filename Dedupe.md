@@ -27,9 +27,9 @@ It contains information about different parameters which the algorithm uses. The
 * *compute_threshold* -> if the threshold value is different from null then this parameter is not take into consideration. If this parameter is specified and threshold value is null then you can use the following parameters for computing the threshold using the [threshold](https://docs.dedupe.io/en/latest/API-documentation.html#RecordLink.threshold) method of dedupe.
   * *recall_weight* -> it is a parameter of dedupe's method threshold.
   * *nr_of_sample_data_for_threshold* -> it is a variable used for sample a part of the total number of examples which it will be used for computing the threshold. The examples which are sampled represents the first parameters of dedupe's method threshold.
-* *database_config* ->
-* *evaluation* ->
-* *last_cluster_id* ->
+* *database_config* -> this object is used for configuring the database used in the evaluation part. The configuration parameters required for the database are: *database_name*, *username*, *password*, *host*, *port*.
+* *evaluation* -> if the value of this object is null then the evaluation part won't be executed. If this values is different from null then in the *label_column_name* you should specify the column which represents the "ground truth"
+* *last_cluster_id* -> 
 
 
 
