@@ -22,4 +22,4 @@ Note: the _company_id_ column in the tables that have company data represents th
 
 The diagram below is how the logical structure of the database looks like and how the links/connections between companies are stored.
 
-![databse logic structure](https://github.com/datagraft/interlinking-company-data-service/blob/master/documentation_files/database_logic_structure.png)
+![database logic structure](https://github.com/datagraft/interlinking-company-data-service/blob/master/documentation_files/database_logic_structure.png)
