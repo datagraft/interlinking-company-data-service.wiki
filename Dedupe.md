@@ -37,7 +37,7 @@ The type of the fields should respect the JSON format [convention](https://simpl
 
 
 ### Training file
-This file is in the JSON format. It contains two categories, "match" - here you can put examples which you want that the library to consider them to be the same entity - and "distinct" - here you can put examples which you want that the library to consider them to be different entities.
+This file is in the JSON format. It contains two categories, **"match"** - here you can put examples which you want that the library to consider them to be the same entity - and **"distinct"** - here you can put examples which you want that the library to consider them to be different entities.
 
 An example of training file you can find on GitHub.
 
