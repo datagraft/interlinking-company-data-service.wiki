@@ -25,8 +25,8 @@ It contains information about different parameters which the algorithm uses. The
   * *settings_file* -> if it is value is null then a new settings file it will be created.
 * *threshold* -> this is a parameter of the [match](https://docs.dedupe.io/en/latest/API-documentation.html#RecordLink.match) method of dedupe. This method is called in the clustering part. If the threshold value is null and compute_threshold value is null then the default value of the method is used.
 * *compute_threshold* -> if the threshold value is different from null then this parameter is not take into consideration. If this parameter is specified and threshold value is null then you can use the following parameters for computing the threshold using the [threshold](https://docs.dedupe.io/en/latest/API-documentation.html#RecordLink.threshold) method of dedupe.
-  * *recall_weight* ->
-  * *nr_of_sample_data_for_threshold* ->
+  * *recall_weight* -> it is a parameter of dedupe's method threshold.
+  * *nr_of_sample_data_for_threshold* -> it is a variable used for sample a part of the total number of examples which it will be used for computing the threshold. The examples which are sampled represents the first parameters of dedupe's method threshold.
 * *database_config* ->
 * *evaluation* ->
 * *last_cluster_id* ->
