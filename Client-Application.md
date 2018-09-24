@@ -1,1 +1,2 @@
-It represents the user interface of the application
+It represents the user interface of the application.
+![The Backbone Application](https://github.com/datagraft/interlinking-company-data-service/blob/master/documentation_files/backbone_app_diagram.png)
