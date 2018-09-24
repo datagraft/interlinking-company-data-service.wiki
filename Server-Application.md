@@ -26,10 +26,46 @@ This URL is a GET request. The user can download a file from the server if he/sh
 
 ### `/search/company/thoroughfare/<thoroughfare>`
 
+**thoroughfare** represents the street address in the euBusinessGraph ontology (more info can be found [here](http://eubusinessgraph.eu/wp-content/uploads/2018/04/D2.1_v1.1.pdf))
+
+This URL is a GET request that will return all the companies, stored in the database, whose street address (thoroughfare) is the one specified instead of `<thoroughfare>` in the URL
+
 ### `/search/company/legal_name/<legal_name>`
+
+**legal_name** represents the name of the company (more info can be found [here](http://eubusinessgraph.eu/wp-content/uploads/2018/04/D2.1_v1.1.pdf))
+
+This URL is a GET request that will return all the companies, stored in the database, whose name (legal_name) is the one specified instead of `<legal_name>` in the URL
 
 ### `/create_uncertain_pairs_file`
 
+This URL is a POST request that will create a binary file, on the server, called **uncertain_pairs_file**, and will contain a list of 200 pairs of companies, that the Dedupe matching algorithm is unsure about. These pairs are used by the users (in the client application) to create a training file for the matching algorithm. The users will have to label the examples, i.e., will say which pair of companies is a match (if the two companies refer to the same company) and which pair of companies is not a match (if the two companies refer to different companies).
+
 ### `/run_algorithm`
 
+This URL is a POST request, which will start running the main algorithm (matching companies + inserting them in the database). It assumes all the necessary files were uploaded beforehand.
+
+The execution flow is the next one:
+1. Creates Backbone object (which will create the configuration file for Dedupe)
+2. If the user has not provided the 2nd input data set, then a temporary file (data set), which will contain companies extracted by _'jurisdiction'_ from the database, will be created using the Backbone object
+3. Execute the Jupyter notebook (run all its cells)
+4. If a data set with companies from the database was created, and the matching algorithm created links between the new companies and the ones from the database, then, the algorithm will update the _cluster_ids_ of the new companies that matched with the existing companies. The matching algorithm assigns _cluster_ids_ (to the new clusters) that are not in the _backbone_index_ table. This is why, in case old companies are in the same cluster with new companies, we need to update that _cluster_id_ to be the one that the company that was already in the database has.
+5. Insert the new _cluster_ids_ into the _backbone_index_ table
+6. Create table(s) in the database and insert the data set(s) resulted from the Dedupe matching algorithm.
+7. Remove all the files that were used in the process, except for the configuration file provided by the user. We do not remove this file, because if the user would like to see some results, that are stored in the database, it will need 
+to provide again the configuration file (since the system needs the database configuration data). So, we leave it there for convenience. 
+
+## Backbone class
+
+The Backbone class incorporates the main logic of the server application and it can do the following things:
+* create a data set with companies from the database extracted by _jurisdiction_
+* extract the maximum _idx_ (_cluster_id_) from the _backbone_index_ table
+* create the configuration file for the Dedupe matching algorithm
+* execute cells from the Jupyter notebook where the Dedupe matching algorithm is
+* search the database for a value in a certain field; e.g. it can search in the database for all the companies whose names are _SINTEF_ or have in their names _SINTEF_
+
+Note: the Backbone class has some hard coded file names:
+* 
+
+## utilities
+## neccessary files for the alg to work
 
