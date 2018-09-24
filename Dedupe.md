@@ -50,15 +50,16 @@ This is a binary file which contains information about the model. This model is 
 ## The algorithm overview
 
 ### Training
-In this part 
+In this part a model is built 
 
 ### Clustering
-
-#### Threshold
+The clusters are made using the threshold value.
 
 ### Output
+The output files are created based on initial files, but adding two more columns: cluster id and link score.
 
 ## Evaluation
+The clusters are evaluated to see how better the algorithm performs. As measurement we are using 
 
 
 
