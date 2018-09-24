@@ -48,7 +48,7 @@ for you. In the training part the library gives you some examples to label becau
 This is a binary file which contains information about the model. This model is the result of training part.
 
 ## The algorithm overview
-![The Algorithm Overview](https://github.com/datagraft/interlinking-company-data-service/blob/master/documentation_files/company_matching_algorithm_overview.png)
+![The Algorithm Overview](https://github.com/datagraft/interlinking-company-data-service/blob/master/documentation_files/algorithm_overview.png)
 
 ## The algorithm steps
 ![The Algorithm steps](https://github.com/datagraft/interlinking-company-data-service/blob/master/documentation_files/algorithm_steps.png)
