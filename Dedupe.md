@@ -48,19 +48,7 @@ for you. In the training part the library gives you some examples to label becau
 This is a binary file which contains information about the model. This model is the result of training part.
 
 ## The algorithm overview
-
-### Training
-In this part a model is built 
-
-### Clustering
-The clusters are made using the threshold value.
-
-### Output
-The output files are created based on initial files, but adding two more columns: cluster id and link score.
-
-## Evaluation
-The clusters are evaluated to see how better the algorithm performs. As measurement we are using 
-
+More details about the algorithm can be found in the [jupyter notebook](https://github.com/datagraft/interlinking-company-data-service/blob/master/server_app/dedupe_interlinking_data.ipynb) file.
 
 
 
