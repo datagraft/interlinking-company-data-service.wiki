@@ -10,6 +10,9 @@ The server application is composed of 4 files:
 * **utilities.py**: this file is a Python module, where a lot of 'helper' functions are defined; these functions are used both by the _Backbone_ class and, some, by the _API_
 * **dedupe_interlinking_data.ipynb**: this Jupyter notebook file contains the Dedupe matching algorithm
 
+## Input files needed by the algorithm
+
+
 ## API
 
 The API exposes several HTTP endpoints, all of them being GET or POST requests.
@@ -72,6 +75,4 @@ Note: the Backbone class has some hard coded file names:
 
 ## utilities module
 
-
-## neccessary files for the alg to work
-
+The _utilities_ module contains a lot of functions that are used by the API and Backbone class. Every function is commented, so, for more information about each individual function, you can access the _utilities.py_ file [here](https://github.com/datagraft/interlinking-company-data-service/blob/master/server_app/utilities.py)
