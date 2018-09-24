@@ -41,7 +41,7 @@ An example of configuration file can be found [here](https://github.com/datagraf
 ### Training file
 This file is in the JSON format. It contains two categories, **"match"** - here you can put examples which you want that the library to consider them to be the same entity - and **"distinct"** - here you can put examples which you want that the library to consider them to be different entities.
 
-An example of training file you can find on GitHub.
+An example of training file you can find [here](https://github.com/datagraft/interlinking-company-data-service/blob/master/examples_input_files/training_file.json).
 
 You can create one manually, but you should use a specific template. Also, the library creates automatically one
 for you. In the training part the library gives you some examples to label because the library is uncertain about them.
