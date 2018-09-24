@@ -40,7 +40,7 @@ It contains information about different parameters which the algorithm uses. The
   * **database_name** (type: string)
   * **username** (type: string)
   * **password** (type: string)
-  * **host** (type: object)
+  * **host** (type: string)
   * **port** (type: integer)
 * **evaluation** -> if the value of this object is _null_, then the evaluation part won't be executed. If this value is different from _null_, then in the **label_column_name** (type: string) the user should specify the column (from the data set), which represents the [ground truth](https://en.wikipedia.org/wiki/Ground_truth). For example, the ground truth can be the _id_ column, which stores the id of the comapanies.
 
