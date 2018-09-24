@@ -33,6 +33,8 @@ It contains information about different parameters which the algorithm uses. The
 
 The type of the fields should respect the JSON format [convention](https://simplejson.readthedocs.io/en/latest/#simplejson.JSONDecoder).
 
+An example of configuration file can be found [here](https://github.com/datagraft/interlinking-company-data-service/blob/master/examples_input_files/configuration_file_dedupe.json).
+
 
 
 
