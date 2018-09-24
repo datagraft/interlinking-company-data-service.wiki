@@ -14,22 +14,22 @@ The server application is composed of 4 files:
 
 The API exposes several HTTP endpoints, all of them being GET or POST requests.
 
-### /upload
+### `/upload`
 
 This is both a POST and a GET method:
 * if it is used as a POST method, the user can upload one or more files at a time, and the files are stored in the server
 * this request can be used as a GET method only if it is accessed from the browser; this is because when the URL is accessed from the browser, the method will return HTML code that enables the user to search for a file in the file system and upload it to the server 
 
-### /files/ <filename>
+### `/files/<filename>`
 
-This URL is a GET request. The user can download a file from the server if he/she accesses this URL and replacing _<filename>_ with the actual name of the file he/she wants to retrieve
+This URL is a GET request. The user can download a file from the server if he/she accesses this URL and replacing  `<filename>` with the actual name of the file he/she wants to retrieve.
 
-### /search/company/thoroughfare/<thoroughfare>
+### `/search/company/thoroughfare/<thoroughfare>`
 
-### /search/company/legal_name/<legal_name>
+### `/search/company/legal_name/<legal_name>`
 
-### /create_uncertain_pairs_file
+### `/create_uncertain_pairs_file`
 
-### /run_algorithm
+### `/run_algorithm`
 
 
