@@ -33,7 +33,7 @@ It contains information about different parameters which the algorithm uses. The
   * **password** (type: string) 
   * **host** (type: object) 
   * **port** (type: integer).
-* **evaluation** -> if the value of this object is null then the evaluation part won't be executed. If this values is different from null then in the **label_column_name** (type: string) you should specify the column which represents the [ground truth](https://en.wikipedia.org/wiki/Ground_truth). In our case the ground thruth was the id.
+* **evaluation** -> if the value of this object is null then the evaluation part won't be executed. If this value is different from null then in the **label_column_name** (type: string) the user should specify the column which represents the [ground truth](https://en.wikipedia.org/wiki/Ground_truth). In our case the ground truth was the id column, which represents the official ids of companies.
 * **last_cluster_id** (type: integer) -> this value represents the number from where the algorithm will start to create clusters.
 
 The type of the fields should respect the JSON format [convention](https://simplejson.readthedocs.io/en/latest/#simplejson.JSONDecoder).
