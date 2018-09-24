@@ -6,7 +6,7 @@
 
 The server application is composed of 4 files:
 * **api.py**: this file represents the API of the server
-* **backbone.py**: this file contains a class that is used for almost all the back end functionality
+* **backbone.py**: this file contains the Backbone class that is used for almost all the back end functionality
 * **utilities.py**: this file is a Python module, where a lot of 'helper' functions are defined; these functions are used both by the _Backbone_ class and, some, by the _API_
 * **dedupe_interlinking_data.ipynb**: this Jupyter notebook file contains the Dedupe matching algorithm
 
@@ -64,8 +64,14 @@ The Backbone class incorporates the main logic of the server application and it 
 * search the database for a value in a certain field; e.g. it can search in the database for all the companies whose names are _SINTEF_ or have in their names _SINTEF_
 
 Note: the Backbone class has some hard coded file names:
-* 
+* **configuration_file_bs.json**: this is how the configuration file, that the user uploads to the server before running the algorithm, must be named
+* **configuration_file_dedupe.json**: this is how the Dedupe matching algorithm's configuration file will be named when a Backbone object creates it
+* **tmp_input_file_2.csv**: in case the user uploads only 1 input data set and the algorithm will have to extract companies by _jurisdiction_ from the database, to create the second input file for the matching algorithm, this is how the data set will be named
+* **dedupe_interlinking_data.ipynb**: this is how the Jupyter notebook containing the Dedupe matching algorithm must be named
+* **training_file.json**: if the user wants to create a training file in the client application, that file will be automatically uploaded to the server with the name _training_file.json_; so, when the Backbone object creates the configuration file for the Dedupe matching algorithm, and the _create_training_file_by_client_ field in the _configuration_file_bs.json_ is set to true, the Backbone object will write this name in the matching algorithm's configuration file
 
-## utilities
+## utilities module
+
+
 ## neccessary files for the alg to work
 
