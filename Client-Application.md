@@ -1,0 +1,1 @@
+It represents the user interface of the application
