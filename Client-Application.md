@@ -24,5 +24,5 @@ The client application is composed of 2 files:
 ## Notes
 * While the algorithm is running you cannot do other tasks in the application.
 * Creating the training file requires two tasks: sending a message to the server to create the _uncertain_pairs_ file and getting this file from the server; they are done automatically by the app
-* The application provides the functionality of working with environment variables for getting the HTTP host. In case this environment variable is not specified, **http://localhost:5000** will be used.
+* The application provides the functionality of working with environment variables for getting the HTTP host. In case this environment variable is not specified, **http://localhost:5000** will be used as the root URL.
 
