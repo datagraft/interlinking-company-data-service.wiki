@@ -7,17 +7,17 @@
 The server application is composed of 4 files:
 * **api.py**: this file represents the API of the server
 * **backbone.py**: this file contains the Backbone class that is used for almost all the back end functionality
-* **utilities.py**: this file is a Python module, where a lot of 'helper' functions are defined; these functions are used both by the _Backbone_ class and, some, by the _API_
+* **utilities.py**: this file is a Python module, where a lot of 'helper' functions are defined; these functions are used by both the _Backbone_ class and, some, by the _API_
 * **dedupe_interlinking_data.ipynb**: this Jupyter notebook file contains the Dedupe matching algorithm
 
 ## Input files needed by the algorithm
 
 The input files that the app can receive are:
 * .csv file, which is the first input data set containing data about companies
-* (OPTIONAL) .csv file, which is the second input data set; if this file is not given, a data set will be created by extracting companies from the database based on the _jurisdiction_ specified in _configuration_file_bs.json_
+* (OPTIONAL) .csv file, which is the second input data set; if this file is not given, a data set will be created by extracting companies from the database, based on the _jurisdiction_ specified in _configuration_file_bs.json_
 * _configuration_file_bs.json_: this is the configuration file that the algorithm needs; an example of the configuration file can be found [here](https://github.com/datagraft/interlinking-company-data-service/blob/master/examples_input_files/configuration_file_bs.json)
-* (OPTIONAL) training file: the training file is needed by the Dedupe matching algorithm; if the user has a training file, then it can be uploaded to the server; otherwise, the user can create one in the client application or when he/she runs the Jupyter notebook; an example of a training file can be found [here](https://github.com/datagraft/interlinking-company-data-service/blob/master/examples_input_files/training_file.json)
-* (OPTIONAL) settings file: this is a binary file that is created when the Jupyter notebook is run, and contains the learnt model from the training part; the user can download this file by accessing the URL for downloading files and then it can upload it again later on, when he/she wants to run again the algorithm
+* (OPTIONAL) training file: the training file is needed by the Dedupe matching algorithm; if the user has a training file, then it can be uploaded to the server; otherwise, the user can create one in the client application or when he/she runs the Jupyter notebook independently; an example of a training file can be found [here](https://github.com/datagraft/interlinking-company-data-service/blob/master/examples_input_files/training_file.json)
+* (OPTIONAL) settings file: this is a binary file that is created when the Jupyter notebook is run (having the name _settings_file_), and contains the learnt model from the training part; the user can download this file by accessing the URL for downloading files and then it can upload it again later on, when he/she wants to run again the algorithm
 
 ### Configuration file needed for the Server Application
 This file should be in the JSON format and its name should always be "configuration_file_bs.json" (_bs_ stands for backbone script)
@@ -27,14 +27,14 @@ It contains information about different parameters which the algorithm uses. The
 * **provider_1_name** and **provider_2_name** (type: string) -> names of the providers that gave the two input data sets; the value for _provider_2_name_ is optional (if the user doesn't upload a second input file, this field's value should be _null_)
 * **jurisdiction** (type: string): if the user doesn't upload a second input file, he/she needs to specify the jurisdiction of the companies that are in the first input data set; based on that jurisdiction, the algorithm will extract from the database companies, and will create with them a second input data set, which will be fed to the Dedupe matching algorithm 
 * **training** (contains the parameters used in the training part)
-  * **nr_of_examples_for_training** (type: integer) -> this parameter is used in the [sample](https://docs.dedupe.io/en/latest/API-documentation.html#RecordLink.sample) method of Dedupe.
-  * **field_definitions** (type: list of dictionaries) -> it represents a list of dictionaries where each dictionary has as keys : "field" and "type"; the values of these keys are the name of a column used by Dedupe to match different entities and its type; the valid types that Dedupe accepts can be found [here](https://docs.dedupe.io/en/latest/Variable-definition.html).
+  * **nr_of_examples_for_training** (type: integer) -> this parameter is used in the [sample](https://docs.dedupe.io/en/latest/API-documentation.html#RecordLink.sample) method of Dedupe (this parameter's name is _sample_size_ in the sample method from Dedupe)
+  * **field_definitions** (type: list of dictionaries) -> it represents a list of dictionaries where each dictionary has as keys : "field" and "type"; the values of these two keys are the name of a data set column that will be used by Dedupe to match different entities and the column's type; **Note**: there are no INT or FLOAT types, so make them String; to see the valid types that Dedupe accepts click [here](https://docs.dedupe.io/en/latest/Variable-definition.html).
   * **create_training_file_by_client** (type: boolean) -> it represents a boolean value which specifies if the user has created or not a training file using the interface provided in the client application.
-  * **training_file** (type: string) -> it represents the name of an existing training file which was previously created  by Dedupe or created manually by the user. If this field's value is _null_, and the _create_training_file_by_client_ field is _false_, then the Dedupe algorithm will begin to create a training file by asking the user to label pairs of companies that the algorithm is unsure about; labelling means saying if the two companies match or not, i.e., the two companies are the same company or not
+  * **training_file** (type: string) -> it represents the name of the training file that was uploaded on the server by the user. **Note**: if this field's value is _null_, and the _create_training_file_by_client_ field is _false_, then the Dedupe algorithm will begin to create a training file by asking the user to label pairs of companies that the algorithm is unsure about; this process will take place only on the server side, so the users on the client side must either upload a training file, or create it in the client application; labelling means saying if two companies match or not, i.e., the two companies are the same company or not
   * **settings_file** (type: string) -> represents the name of the _settings_file_; if this value is _null_ then a new settings file will be created by the matching algorithm.
 * **threshold** (type: float - between 0 and 1 inclusive) -> this is a parameter of the [match](https://docs.dedupe.io/en/latest/API-documentation.html#RecordLink.match) method of Dedupe; if the value is close to 0, then the algorithm is expected to have a high recall rate, otherwise, if the value is close to 1, then the algorithm is expected to have a high precision rate; this method is called in the clustering part; if the threshold value is _null_ and _compute_threshold_ value is _null_, then the default value of the method is used.
 * **compute_threshold** -> if the threshold value is different from _null_, then this parameter is not taken into consideration; if this parameter is specified and threshold value is _null_, then you can use the following parameters for computing the threshold using the [threshold](https://docs.dedupe.io/en/latest/API-documentation.html#RecordLink.threshold) method of Dedupe.
-  * **recall_weight** (type: float) -> it is a parameter of Dedupe's threshold method (more info if you click on the 'threshold' hyperlink).
+  * **recall_weight** (type: float) -> it is a parameter of Dedupe's threshold method (more info if you click on the 'threshold' hyperlink above)
   * **nr_of_sample_data_for_threshold** (type: integer) -> the _threshold_ method needs a sample of examples from each data set (together with the _recall_weight_ parameter) to compute the _threshold_; this field represents the number of examples that each sample will have
 * **database_config** -> this object is used for configuring the database used in the evaluation part. The configuration parameters required for the database are: 
   * **database_name** (type: string)
@@ -42,9 +42,9 @@ It contains information about different parameters which the algorithm uses. The
   * **password** (type: string)
   * **host** (type: string)
   * **port** (type: integer)
-* **evaluation** -> if the value of this object is _null_, then the evaluation part won't be executed. If this value is different from _null_, then in the **label_column_name** (type: string) the user should specify the column (from the data set), which represents the [ground truth](https://en.wikipedia.org/wiki/Ground_truth). For example, the ground truth can be the _id_ column, which stores the id of the comapanies.
+* **evaluation** -> if the value of this object is _null_, then the evaluation part won't be executed. If this value is different from _null_, then in the **label_column_name** (type: string) the user should specify the name of the column (from the data set), which represents the [ground truth](https://en.wikipedia.org/wiki/Ground_truth) (the label). For example, the ground truth can be the _id_ column, which stores the id of the comapanies.
 
-The type of the fields should respect the convention format found [here](https://simplejson.readthedocs.io/en/latest/#simplejson.JSONDecoder).
+The field types should respect the convention format found [here](https://simplejson.readthedocs.io/en/latest/#simplejson.JSONDecoder).
  
 ## API
 
