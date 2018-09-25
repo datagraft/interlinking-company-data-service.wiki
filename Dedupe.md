@@ -4,16 +4,18 @@ This page describes how the **Dedupe library** was integrated in this project.
 The algorithm requires the following input files:
 * two datasets (files)
 * configuration file 
-* training file
-* settings file 
+* (OPTIONAL) training file - if the training file is not given, the user will have to create one in the Jupyter notebook, at the training part
+* (OPTIONAL) settings file 
 
 ### Datasets
 These datasets should be in the CSV format.
 
-The names of their columns should be lowercase. If their names are composed by two or many words then the underscore convention should be used to separate them and not camel case convention.
+The names of their columns should be lowercase. If their names are composed by two or more words then the underscore convention should be used to separate them instead of the camel case convention.
 
 ### Configuration file
-This file should be in the JSON format and his name always should be "configuration_file_dedupe.json".
+This file should be in the JSON format and its name should always be "configuration_file_dedupe.json".
+
+An example of configuration file can be found [here](https://github.com/datagraft/interlinking-company-data-service/blob/master/examples_input_files/configuration_file_dedupe.json).
 
 It contains information about different parameters which the algorithm uses. These parameters are:
 * **input_file_1** and **input_file_2** (type: string) ->  names of the two input data sets; the value for input_file_2 is optional (if the user doesn't upload a second input file, this field's value should be null)
@@ -34,17 +36,18 @@ It contains information about different parameters which the algorithm uses. The
   * **host** (type: string) 
   * **port** (type: integer).
 * **evaluation** -> if the value of this object is *null*, then the evaluation part won't be executed. If this value is different from *null* then in the **label_column_name** (type: string) the user should specify the name of the column, which represents the [ground truth](https://en.wikipedia.org/wiki/Ground_truth). In our case the ground truth was the id column, which represents the official ids of companies.
-* **last_cluster_id** (type: integer) -> this value represents the number from where the algorithm will start to create clusters.
+* **last_cluster_id** (type: integer) -> this value represents the maximum _cluster_id_ (_idx_) that is in the _backbone_index_ table; the algorithm will give cluster_ids starting from the `last_cluster_id + 1` number
 
 The type of the fields should respect the convention format found [here].(https://simplejson.readthedocs.io/en/latest/#simplejson.JSONDecoder).
-
-An example of configuration file can be found [here](https://github.com/datagraft/interlinking-company-data-service/blob/master/examples_input_files/configuration_file_dedupe.json).
-
 
 
 
 ### Training file
-This file is in the JSON format. It contains two categories, **"match"** - here you can put examples which you want that the library to consider them to be the same entity - and **"distinct"** - here you can put examples which you want that the library to consider them to be different entities.
+This file is in the JSON format. It contains two categories, **"match"** - has examples from which the library will learn how to identify if two companies are the same entity - and **"distinct"** - has examples from which the library will learn how to identify when two companies are not about same entity.
+
+**Notes**: 
+* the library knows to match cases where all the fields of the two examples are identical
+* the library knows that if all the fields of the two examples are different, then the companies are distinct
 
 An example of training file you can find [here](https://github.com/datagraft/interlinking-company-data-service/blob/master/examples_input_files/training_file.json).
 
