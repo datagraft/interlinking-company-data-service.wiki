@@ -10,11 +10,11 @@ The client application is composed of 2 files:
     * configuration file 
     * training file (optional)
     * settings file (optional)
-  * **RedirectOutputText** - this class is used for redirecting the stdout in the views
-  * **TrainingFileView** - 
-  * **ResultsView** -
+  * **RedirectOutputText** - this class is used for redirecting the stdout to the views
+  * **TrainingFileView** - this class represents a view used for creating the training file.
+  * **ResultsView** - this class is used for viewing the results queried from the database. You can choose to query results for companies by legal_name and thoroughfare.
 * **console_label.py** : this file contains one class:
-  * **ConsoleLabel** -
+  * **ConsoleLabel** - this class creates all the functionalities necessary for the creating the training file.   
 
 
 
