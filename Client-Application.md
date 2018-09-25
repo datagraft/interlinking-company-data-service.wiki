@@ -14,7 +14,7 @@ The client application is composed of 2 files:
   * **TrainingFileView** - this class represents a view used for creating the training file.
   * **ResultsView** - this class is used for viewing the results queried from the database. You can choose to query results for companies by legal_name and thoroughfare.
 * **console_label.py** : this file contains one class:
-  * **ConsoleLabel** - this class creates all the functionalities necessary for the creating the training file.   
+  * **ConsoleLabel** - this class provides necessary functionalities for creating the training file. It sends to the user a pair and receives back an input from the user which represents the label of that pair. After that, the pair is assigned to an instantiate variable (labeled_examples) which represents a dictionary where the keys are categories: "match" - the examples in the pair match and "distinct" - the examples in the pair doesn't match. Also, this class creates the training file in the JSON format using this instantiate variable .
 
 
 
